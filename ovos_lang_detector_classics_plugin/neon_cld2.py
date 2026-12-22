@@ -5,6 +5,13 @@ from ovos_utils import classproperty
 
 
 class Pycld2Detector(LanguageDetector):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.default_language = self.config.get("lang") or "en-US"
+        # CLD2 gets the hint only when "boost" is set
+        self.hint_language = self.config.get("hint_lang") or self.default_language
+        self.boost = self.config.get("boost")
+
     def cl2_detect(self, text, return_multiple=False, return_dict=False,
                    hint_language=None, filter_unreliable=False):
         """

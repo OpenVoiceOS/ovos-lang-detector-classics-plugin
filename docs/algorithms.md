@@ -30,8 +30,8 @@ compact trie that fits in about 1 MB of memory.
    score.
 4. CLD2 can optionally accept **hint signals**: a top-level domain, an HTTP
    `Content-Language` header, or an explicit language hint. A hint boosts the prior
-   probability of one language before voting begins. `Pycld2Detector` exposes this
-   through `self.boost` and `self.hint_language`.
+   probability of one language before voting begins. `Pycld2Detector` sends
+   the `hint_lang` of its config (or `lang`) when `boost` is set.
 
 ### Strengths
 
@@ -49,9 +49,7 @@ compact trie that fits in about 1 MB of memory.
 - **Language coverage is dated.** CLD2 supports about 80 languages. Many low-resource
   languages are absent.
 - **Unmaintained.** The C++ library has not had a significant update since 2015. The
-  Python binding `pycld2` is a thin wrapper with occasional packaging issues, notably
-  the `AttributeError: 'boost'` crash on some platforms. This crash motivated the
-  exception isolation described later in this document.
+  Python binding `pycld2` is a thin wrapper.
 - **No probabilistic guarantee.** Confidence scores are byte-fractions, not calibrated
   probabilities.
 
@@ -281,9 +279,8 @@ detect_probs(text)
 
 `detect(text)` is `argmax(detect_probs(text))`.
 
-The exception isolation added in this repo means a detector that crashes, for example
-CLD2's `AttributeError: 'boost'` on some platforms, silently drops out for that
-utterance instead of aborting the whole voting round.
+When a detector raises, it drops out for that utterance and does not abort the
+voting round.
 
 ### Configuration
 
@@ -422,9 +419,8 @@ print(d.detect_probs("bonjour le monde"))      # {"fr": 0.99, ...}
 ### Exception isolation
 
 `VotingLangDetectPlugin.detect_probs` wraps each voter call in `try/except`. A
-detector that raises (for example CLD2's `AttributeError: 'boost'` on certain
-platforms) is skipped with a `LOG.debug` message, and the remaining voters still
-contribute. If all voters raise, the method returns `{}`. Callers should handle an
+detector that raises is skipped with a `LOG.debug` message, and the remaining
+voters still contribute. If all voters raise, the method returns `{}`. Callers should handle an
 empty dict or a `RuntimeError` from the caller's `detect()`.
 
 ### Optional dependencies
