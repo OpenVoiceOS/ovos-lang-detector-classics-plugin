@@ -41,9 +41,11 @@ flowchart LR
 4. It computes the mean of each group. With `use_max`, it takes the highest value.
 5. `detect` returns the code with the highest result.
 
-The mean uses only the detectors that named the language. For example, two detectors have weight 1.0. The first gives `{"en": 0.6, "de": 0.4}` and the second gives `{"en": 0.8, "de": 0.2}`. The voter gives `en` 0.7 and `de` 0.3.
+The mean uses each detector that has the language in its map, also with a score of 0. For example, two detectors have weight 1.0. The first gives `{"en": 0.6, "de": 0.4}` and the second gives `{"en": 0.8, "de": 0.2}`. The voter gives `en` 0.7 and `de` 0.3.
 
-The results do not add to 1. A weight below 1.0 lowers the results of its detector.
+When the fastlang plugin finds a language, its map holds all of its 14 languages. The languages with no match have the score 0. These zeros lower the mean of those languages.
+
+The voter does not normalize the results, thus their sum can be different from 1. A weight below 1.0 lowers the results of its detector.
 
 ## Failures
 
@@ -52,8 +54,8 @@ The results do not add to 1. A weight below 1.0 lowers the results of its detect
 
 ## Limits
 
-- A detector that does not name a language does not lower the score of that language. One detector with a high score can beat two detectors that agree on a different language: [issue #30](https://github.com/OpenVoiceOS/ovos-lang-detector-classics-plugin/issues/30).
-- The `langdetect` plugin sets no seed. The voter can thus give different results for the same text.
+- A detector that does not have a language in its map does not lower the score of that language. One detector with a high score can beat two detectors that agree on a different language: [issue #30](https://github.com/OpenVoiceOS/ovos-lang-detector-classics-plugin/issues/30).
+- The `langdetect` plugin sets no seed. The voter can thus give different results for the same text: [issue #30](https://github.com/OpenVoiceOS/ovos-lang-detector-classics-plugin/issues/30).
 
 ---
 

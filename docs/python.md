@@ -1,7 +1,7 @@
 # Use from Python
 <!-- agent-hint
 covers: how to create the voter in code or from mycroft.conf, and the errors to catch
-source: ovos_lang_detector_classics_plugin/__init__.py, tests/test_cld2.py
+source: ovos_lang_detector_classics_plugin/__init__.py, ovos_lang_detector_classics_plugin/cld3.py, ovos_lang_detector_classics_plugin/neon_langdetect.py, ovos_lang_detector_classics_plugin/neon_fastlang.py, tests/test_cld2.py
 generated: no
 verify: python3 docs/check_examples.py
 see: docs/voting.md
@@ -38,8 +38,9 @@ detector = OVOSLangDetectionFactory.create()
 | `VotingLangDetectPlugin(config)` | `ValueError` | `weights` is empty |
 | `VotingLangDetectPlugin(config)` | `RuntimeError` | a plugin in `weights` does not load or does not start |
 | `detect(text)` of the voter | `ValueError` | no detector names a language |
+| `detect(text)` or `detect_probs(text)` of the langdetect plugin | `LangDetectException` | the library finds no feature in the text, for example in a text with only digits |
 
-The `detect` method of the cld3 plugin returns `None` for an unknown language. Check the result before you use it as a language code.
+The `detect` method of the cld3 and fastlang plugins returns `None` when the library finds no language. The `detect` method of the langdetect plugin can return `unknown`. Check the result before you use it as a language code.
 
 ---
 

@@ -53,4 +53,4 @@ python3 docs/check_examples.py
 
 ## Release
 
-A merged pull request to `dev` publishes an alpha (`release_workflow.yml`). Do not edit `version.py` by hand.
+A merged pull request to `dev` publishes an alpha (`release_workflow.yml`). A pull request that changes only documentation publishes none. Documentation is a Markdown page in the root or in `docs/`, or an image in `docs/`. A change to `CHANGELOG.md` or to `docs/check_examples.py` publishes an alpha. Do not edit `version.py` by hand.
