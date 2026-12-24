@@ -55,6 +55,7 @@ check("docs/algorithms.md detector table", detectors,
 keys = set()
 default_weights = None
 default_lang = None
+with_default = set()
 for name, (module, cls) in entry_points.items():
     path = module.replace(".", "/")
     path = f"{path}/__init__.py" if module == PACKAGE else f"{path}.py"
@@ -66,13 +67,18 @@ for name, (module, cls) in entry_points.items():
             keys.add((name, key))
             if key == "weights":
                 default_weights = ast.literal_eval(call.args[1])
+                with_default.add((name, key))
     for value in ast.walk(node):
+        if isinstance(value, ast.BoolOp) and ast.unparse(value.values[0]).startswith("self.config.get("):
+            with_default.add((name, value.values[0].args[0].value))
         if isinstance(value, ast.BoolOp) and ast.unparse(value.values[0]) == "self.config.get('lang')":
             default_lang = value.values[1].value
 
 key_rows = {(cell(r[0]), cell(r[1])): r[2] for r in rows("README.md")
             if len(r) == 4 and r[0].startswith(f"`{PREFIX}")}
 check("README config keys", sorted(key_rows), sorted(keys))
+check("README keys with no default", sorted(k for k, d in key_rows.items() if d == "not set"),
+      sorted(keys - with_default))
 check("README default of cld2 lang", cell(key_rows.get((f"{PREFIX}cld2", "lang"), "")), default_lang)
 
 block = json.loads(re.search(r"```json\n(.*?)```", read("README.md"), re.S).group(1))
