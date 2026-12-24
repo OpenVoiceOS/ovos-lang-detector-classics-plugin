@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4a2](https://github.com/OpenVoiceOS/ovos-lang-detector-classics-plugin/tree/0.0.4a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-lang-detector-classics-plugin/compare/0.0.4a1...0.0.4a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#31](https://github.com/OpenVoiceOS/ovos-lang-detector-classics-plugin/pull/31) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a1](https://github.com/OpenVoiceOS/ovos-lang-detector-classics-plugin/tree/0.0.4a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-lang-detector-classics-plugin/compare/0.0.3a1...0.0.4a1)
