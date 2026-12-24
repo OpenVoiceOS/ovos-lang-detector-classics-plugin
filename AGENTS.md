@@ -49,7 +49,8 @@ python3 docs/check_examples.py
 1. Subclass `ovos_plugin_manager.templates.language.LanguageDetector`.
 2. Implement `detect` and `detect_probs`.
 3. Register the class in the `opm.lang.detect` group of `pyproject.toml`.
-4. Put the plugin in `README.md`, `docs/algorithms.md` and `docs/check_examples.py`.
+4. Start the entry point name with `ovos-lang-detector-plugin-`. Put the plugin in the tables of `README.md` and `docs/algorithms.md`, and put each config key that it reads in the config table of `README.md`.
+5. Run `python3 docs/check_examples.py`. The script reads the plugin list from `pyproject.toml`.
 
 ## Release
 

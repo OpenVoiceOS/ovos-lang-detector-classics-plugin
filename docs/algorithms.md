@@ -29,6 +29,7 @@ The code of this package makes no network request.
 - `detect` returns the code of the first language that CLD2 gives. When CLD2 names no language, it returns the `lang` of the config, or `en-US`.
 - `detect_probs` returns each language that CLD2 names. The score is the percent value that CLD2 gives for that language, divided by 100. When CLD2 names no language, the map is empty.
 - The plugin keeps results that CLD2 marks as not reliable.
+- `detect` and `detect_probs` can raise `pycld2.error`. [Errors](python.md#errors) gives the causes.
 
 The [README](../README.md#configuration) lists the `lang`, `boost` and `hint_lang` keys.
 

@@ -71,7 +71,7 @@ The cld3, langdetect and fastlang plugins read no config key.
 - The `OVOSLangDetectionFactory` of ovos-plugin-manager reads `language.detection_module` and the block of that plugin. When the block of the plugin has no `lang`, the factory adds the `lang` of `language`, or else the global `lang`.
 - `ovos-translate-server` gets the plugin name from its `--detect-engine` flag. Release 0.0.2 reads the plugin settings from `language.<plugin name>`. The prereleases from 0.9.1a1 read them from `language_detection.<plugin name>`, or else from a top-level `<plugin name>` block.
 - The voter creates each detector with no config. Thus the `cld2` keys have no effect inside a vote.
-- When you set `boost`, set `hint_lang` to a CLD2 code such as `pt`.
+- When you set `boost`, set `hint_lang` to a CLD2 code such as `pt`. `pycld2` raises `pycld2.error` for a hint that CLD2 does not know, for example `kab`.
 
 ## Example
 
